@@ -1,7 +1,9 @@
 # AGENTS.md
 
-> **適用範囲**: このファイルは、このリポジトリ（`typst-fletcher-diagram`）自体を作業ディレクトリとして開いている場合にだけ適用する。
-> 別のプロジェクトの中で、スキルとして読み込まれている場合（`.bob/skills/typst-fletcher-diagram/` や `~/.claude/skills/typst-fletcher-diagram/` の配下にある場合）は、このファイルの内容は**無視**し、`SKILL.md` に従うこと。
+## 適用範囲
+
+このファイルは、このリポジトリ（`typst-fletcher-diagram`）自体を作業ディレクトリとして開いている場合にだけ適用する。
+別のプロジェクトの中で、スキルとして読み込まれている場合（`.bob/skills/typst-fletcher-diagram/` や `~/.claude/skills/typst-fletcher-diagram/` の配下にある場合）は、このファイルの内容は**無視**し、`SKILL.md` に従うこと。
 
 ## このリポジトリについて
 
@@ -168,9 +170,8 @@ done
 - 依存ツールの状況（導入済み / 今回インストール / 未導入）
 - スモークテストの結果
 - 共通指示ファイルの設定内容（実施した場合）
-- 反映方法:
-  - **IBM Bob**: 新しいタスクを開始する（反映されない場合は Bob を再起動）
-  - **Claude Code**: 新しいセッションを開始するか、起動中のセッションで `/reload-skills` を実行する
+- IBM Bob への反映方法: 新しいタスクを開始する（反映されない場合は Bob を再起動）
+- Claude Code への反映方法: 新しいセッションを開始するか、起動中のセッションで `/reload-skills` を実行する
 
 ## 更新・アンインストール
 
@@ -196,3 +197,4 @@ done
 
 - スキルの内容を変更するときは `SKILL.md` を編集する。frontmatter の `name` はディレクトリ名（`typst-fletcher-diagram`）と一致させたままにする。
 - 導入手順を変更した場合は、`README.md` の「インストール」節とこのファイルの両方を更新する。
+- `AGENTS.md` / `CLAUDE.md` では、引用ブロック（`>`）や入れ子の箇条書き、箇条書きの中のコードブロックを使わない（IBM Bob の読み込み時に `[ImportProcessor] Could not find child token in parent raw content` というエラーが出るため）。
