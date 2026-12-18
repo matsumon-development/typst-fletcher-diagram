@@ -1,6 +1,6 @@
 # typst-fletcher-diagram
 
-IBM Bob 用のスキルです。[Typst](https://github.com/typst/typst) と [Fletcher](https://typst.app/universe/package/fletcher) パッケージを使って、コンポーネントの配置や間隔を精密に制御した **アーキテクチャ図・システム構成図・フロー図** を、余白を自動トリミングしたベクター PDF として生成し、PNG 化して視覚的に検証します。
+IBM Bob / Claude Code 用のスキルです。[Typst](https://github.com/typst/typst) と [Fletcher](https://typst.app/universe/package/fletcher) パッケージを使って、コンポーネントの配置や間隔を精密に制御した **アーキテクチャ図・システム構成図・フロー図** を、余白を自動トリミングしたベクター PDF として生成し、PNG 化して視覚的に検証します。
 
 - グリッド座標による配置制御と、グループ枠（VPC・サーバ境界など）の正しい記述
 - コンポーネントボックス・詳細リスト付きボックス・矢印スタイルのヘルパー関数
@@ -10,14 +10,70 @@ IBM Bob 用のスキルです。[Typst](https://github.com/typst/typst) と [Fle
 
 ## インストール
 
-プロジェクトの `.bob/skills/` 配下に配置します。
+スライドと組み合わせて使う場合は、親スキル [latex-ppt-slide](https://github.com/matsumon-development/latex-ppt-slide) も同じ場所に導入してください。
+
+### グローバルに導入する（全プロジェクト共通・IBM Bob + Claude Code）
+
+Mac 上のすべてのプロジェクトで、IBM Bob と Claude Code の両方から使えるようにする手順です。
+
+| ツール | グローバルなスキル置き場 |
+| --- | --- |
+| IBM Bob | `~/.bob/skills/<スキル名>/SKILL.md` |
+| Claude Code | `~/.claude/skills/<スキル名>/SKILL.md` |
+
+実体は `~/.bob/skills/` に clone し、Claude Code 側にはそこへのシンボリックリンクを張ります（Claude Code はスキルディレクトリのシンボリックリンクに対応しています）。
+実体が1か所なので、更新は `git pull` 1回で両方に反映されます。
+
+#### 1. 導入
 
 ```bash
-# git submodule で導入する場合
-git submodule add https://github.com/matsumon-development/typst-fletcher-diagram.git .bob/skills/typst-fletcher-diagram
+mkdir -p ~/.bob/skills ~/.claude/skills
 
-# 単純にコピーする場合
-git clone https://github.com/matsumon-development/typst-fletcher-diagram.git .bob/skills/typst-fletcher-diagram
+for s in typst-fletcher-diagram; do
+  # IBM Bob: 実体を clone
+  [ -d ~/.bob/skills/$s ] || git clone https://github.com/matsumon-development/$s.git ~/.bob/skills/$s
+  # Claude Code: シンボリックリンクを作成
+  [ -e ~/.claude/skills/$s ] || ln -s ~/.bob/skills/$s ~/.claude/skills/$s
+done
+```
+
+#### 2. 確認
+
+```bash
+ls -l ~/.bob/skills ~/.claude/skills
+cat ~/.claude/skills/typst-fletcher-diagram/SKILL.md | head -5   # リンク経由で読めること
+```
+
+- **IBM Bob**: 任意のプロジェクトで新しいタスクを開始し、「使い方」にある依頼をして `typst-fletcher-diagram` スキルが使われることを確認します（使われない場合は Bob を再起動）。
+- **Claude Code**: 新しいセッションを開始し、`/typst-fletcher-diagram` が補完候補に出ることを確認します。起動中のセッションで反映されない場合は `/reload-skills` を実行します。
+
+#### 3. 更新
+
+```bash
+for s in typst-fletcher-diagram; do git -C ~/.bob/skills/$s pull --ff-only; done
+```
+
+#### 4. アンインストール
+
+```bash
+for s in typst-fletcher-diagram; do
+  rm ~/.claude/skills/$s        # シンボリックリンクのみ削除
+  rm -rf ~/.bob/skills/$s
+done
+```
+
+#### 補足
+
+- **プロジェクトにも同じ名前のスキルがある場合**: IBM Bob はプロジェクト（`.bob/skills/`）側を、Claude Code は個人（`~/.claude/skills/`）側を優先します。プロジェクトで submodule として固定したバージョンを使いたい場合は、Claude Code ではグローバル側が使われる点に注意してください。
+- **会社支給の Mac で GitHub に接続できない場合**: プロキシ設定（`git config --global http.proxy ...`）が必要か、社内の情報システム部門に確認してください。公開リポジトリなので、clone に GitHub の認証は不要です。
+- **シンボリックリンクを使えない・使いたくない場合**: Claude Code 側にも直接 clone してください（`git clone https://github.com/matsumon-development/<スキル名>.git ~/.claude/skills/<スキル名>`）。この場合、更新はそれぞれで `git pull` します。
+
+### プロジェクト単位で導入する（IBM Bob）
+
+特定のプロジェクトでだけ使う場合は、プロジェクトの `.bob/skills/` に配置します。Claude Code で使う場合は `.bob` を `.claude` に読み替えてください。
+
+```bash
+git submodule add https://github.com/matsumon-development/typst-fletcher-diagram.git .bob/skills/typst-fletcher-diagram
 ```
 
 ## 必要なツール
@@ -39,7 +95,7 @@ sudo apt install -y poppler-utils fonts-noto-cjk
 
 ## 使い方
 
-Bob に次のように依頼すると、このスキルが使われます。
+IBM Bob / Claude Code に次のように依頼すると、このスキルが使われます。
 
 - 「アーキテクチャ図を描いて」
 - 「Typst でシステム構成図を作って」
