@@ -20,7 +20,7 @@ allowed-tools: Read Write Edit Bash(python3 */typst-fletcher-diagram/scripts/*) 
 | `<skill_dir>/scripts/build.py` | コンパイル → 寸法・実効文字サイズの報告 → PNG 化（PNG も Typst で出力） | 「4. 実行ワークフロー」で実行する |
 | `<skill_dir>/scripts/doctor.py` | 依存ツール・日本語フォントの確認と雛形の試しビルド | コンパイルが環境の問題で失敗したときに実行する |
 
-スクリプトは Python 3.9 以降（標準ライブラリのみ）で動く。以下のコマンド例の `python3` は、Windows では `python`（見つからない場合は `py -3`）に読み替える。
+スクリプトは Python 3.9 以降（標準ライブラリのみ）で動く。**Python の仮想環境は用意しない**。仮想環境の作成や `pip install` は不要なので行わず、PATH にある Python でそのまま実行する。以下のコマンド例の `python3` は、Windows では `python`（見つからない場合は `py -3`）に読み替える。
 
 ---
 

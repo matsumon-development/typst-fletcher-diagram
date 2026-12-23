@@ -142,7 +142,7 @@ git submodule add https://github.com/matsumon-development/typst-fletcher-diagram
 | ツール | 用途 |
 | --- | --- |
 | [Typst](https://github.com/typst/typst) | 図のコンパイル（Fletcher は初回コンパイル時に自動ダウンロード） |
-| Python 3.9 以降 | スクリプト（ビルド・検査・テンプレートのコピー）の実行。標準ライブラリのみ使用 |
+| Python 3.9 以降 | スクリプト（ビルド・検査・テンプレートのコピー）の実行。標準ライブラリのみ使用し、仮想環境や `pip install` は不要 |
 | 日本語フォント | ヒラギノ角ゴ（macOS）/ Noto Sans CJK JP（Linux）/ Yu Gothic（Windows）のいずれか |
 
 PNG 化も Typst で行うため、Poppler は不要です。
