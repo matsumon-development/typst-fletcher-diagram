@@ -1,0 +1,55 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: typst-fletcher-diagram
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: typst-community/setup-typst@v4
+
+      - name: 型チェック（mypy --strict。Python 3.9 を対象に確認する）
+        shell: bash
+        run: |
+          python -m pip install --quiet "mypy<2"
+          mypy --strict --python-version 3.9 typst-fletcher-diagram/scripts/*.py typst-fletcher-diagram/.github/scripts/*.py
+
+      - name: doctor.py
+        run: python typst-fletcher-diagram/scripts/doctor.py
+
+      - name: 雛形のビルド（空白を含むパス、配置枠 135x47mm）
+        shell: bash
+        run: |
+          set -e
+          s=typst-fletcher-diagram/scripts
+          d="$RUNNER_TEMP/my figs"
+          python $s/init.py "$d/arch.typ"
+          python $s/build.py --target 135x47 "$d/arch.typ"
+          test -f "$d/arch.pdf" && test -f "$d/arch_preview.png"
+          python $s/build.py --clean "$d/arch.typ"
+          test ! -f "$d/arch_preview.png"
+
+      - name: AGENTS.md の Windows 用セットアップ手順（PowerShell 5.1）
+        if: runner.os == 'Windows'
+        run: >-
+          python typst-fletcher-diagram/.github/scripts/test_setup_windows.py typst-fletcher-diagram/AGENTS.md
+          typst-fletcher-diagram=typst-fletcher-diagram
